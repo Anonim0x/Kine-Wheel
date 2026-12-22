@@ -4,9 +4,9 @@ Aplicación web para hacer sorteos con una ruleta giratoria. Escribes la lista d
 
 ## Cómo usarla
 
-No necesita instalación ni conexi¨®n a internet: abre **`index.html`** con doble clic en cualquier navegador moderno (Chrome, Edge, Firefox, Safari).
+No necesita instalación ni conexión a internet: abre **`index.html`** con doble clic en cualquier navegador moderno (Chrome, Edge, Firefox, Safari).
 
-Si prefieres servirla por HTTP, cualquier servidor est¨¢tico sirve, por ejemplo:
+Si prefieres servirla por HTTP, cualquier servidor estático sirve, por ejemplo:
 
 ```powershell
 # desde la carpeta Sorteos
@@ -17,7 +17,7 @@ python -m http.server 8000
 ## Funciones
 
 - **Ruleta animada** dibujada en `<canvas>`, con un segmento de color por participante.
-- **Panel compacto con acorde¨®n**: la lista de participantes se despliega o colapsa desde la cabecera Participantes para no recargar la interfaz. Se recuerda el estado y se abre sola si la lista se queda vacía.
+- **Panel compacto con acordeón**: la lista de participantes se despliega o colapsa desde la cabecera Participantes para no recargar la interfaz. Se recuerda el estado y se abre sola si la lista se queda vacía.
 - **Gestión de participantes**: agregar uno a uno (Enter o botón `+`), importar varios de golpe (uno por línea o separados por comas), quitar individualmente, mezclar el orden y vaciar la lista.
 - **Sorteo justo**: el ganador se elige con `Math.random()` y la rueda se detiene exactamente en su segmento, con una pequeña variación dentro del mismo.
 - **Varios ganadores por sorteo** (Ganadores por sorteo, de 1 a 20 y nunca más que participantes): defines los puestos y se sortean **en orden invertido**, del último puesto al 1.er puesto. Por ejemplo, con 3 ganadores la primera girada entrega el 3.er puesto, la segunda el 2.do y la última el 1.er puesto (campeón).
