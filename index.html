@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08050f" />
+<title>Rueda de la Fortuna · Sorteos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🎡</div>
+        <div class="brand-text">
+          <h1>Rueda de la Fortuna</h1>
+          <p>Sorteos rápidos, justos y con emoción</p>
+        </div>
+      </div>
+      <button id="soundBtn" class="icon-btn" type="button" aria-pressed="true" title="Silenciar sonido">🔊</button>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Rueda del sorteo">
+        <div class="wheel-wrap" id="wheelWrap">
+          <canvas id="wheel" role="img" aria-label="Rueda de la fortuna con los participantes"></canvas>
+        </div>
+        <div class="stage-actions">
+          <button id="spinBtn" class="btn btn-spin" type="button">
+            <span class="spin-icon" aria-hidden="true">✦</span>
+            <span class="spin-label" id="spinLabel">Girar</span>
+          </button>
+          <button id="shuffleBtn" class="btn btn-ghost" type="button" title="Mezclar el orden de la lista">Mezclar</button>
+        </div>
+        <p class="hint">Toca la rueda<span class="hint-key"> o pulsa <kbd>Espacio</kbd></span> para girar</p>
+      </section>
+
+      <aside class="panel">
+        <section class="accordion" id="participantsAccordion">
+          <button class="accordion-head" id="participantsToggle" type="button" aria-expanded="false" aria-controls="participantsBody" title="Mostrar u ocultar la lista de participantes">
+            <span class="accordion-title">Participantes <span id="countBadge" class="badge">0</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+
+          <div class="accordion-body" id="participantsBody">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <form id="addForm" class="add-row" autocomplete="off">
+                  <input id="nameInput" type="text" placeholder="Nombre del participante…" maxlength="40" aria-label="Nombre del participante" />
+                  <button class="btn btn-add" type="submit" aria-label="Agregar participante" title="Agregar">+</button>
+                </form>
+
+                <div class="list-tools">
+                  <button id="bulkToggle" class="link-btn bulk-toggle" type="button">＋ Importar varios nombres</button>
+                  <button id="clearBtn" class="link-btn" type="button">Vaciar</button>
+                </div>
+
+                <div id="bulkBox" class="bulk hidden">
+                  <textarea id="bulkInput" placeholder="Un nombre por línea, o separados por comas…" aria-label="Lista de nombres"></textarea>
+                  <div class="bulk-actions">
+                    <button id="bulkAdd" class="btn btn-small btn-primary" type="button">Agregar todos</button>
+                    <button id="bulkCancel" class="btn btn-small btn-ghost" type="button">Cancelar</button>
+                  </div>
+                </div>
+
+                <ul id="nameList" class="name-list" aria-live="polite"></ul>
+                <p id="emptyHint" class="empty-hint">Aún no hay participantes. Agrega nombres para empezar el sorteo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="winners-box" id="winnersBox">
+          <div class="winners-row">
+            <div class="winners-label">
+              <span class="winners-title" id="winnersTitle">Ganadores por sorteo</span>
+              <span class="winners-sub" id="winnersSub">Un ganador por sorteo</span>
+            </div>
+            <div class="stepper" role="group" aria-label="Cantidad de ganadores por sorteo">
+              <button id="winnersMinus" class="step-btn" type="button" aria-label="Un ganador menos" title="Quitar un ganador">−</button>
+              <output id="winnersValue" class="step-value" aria-live="polite">1</output>
+              <button id="winnersPlus" class="step-btn" type="button" aria-label="Un ganador más" title="Agregar un ganador">+</button>
+            </div>
+          </div>
+          <div class="round-bar hidden" id="roundBar">
+            <span id="roundBarText"></span>
+            <button id="resetRoundBtn" class="link-btn" type="button">Reiniciar</button>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <input type="checkbox" id="removeWinner" />
+          <span>Quitar al ganador de la lista</span>
+        </label>
+
+        <div class="history">
+          <div class="panel-head">
+            <h2>Ganadores</h2>
+            <button id="clearHistory" class="link-btn" type="button">Limpiar</button>
+          </div>
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="winnerName" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji" aria-hidden="true">🎉</div>
+      <p class="modal-eyebrow" id="modalEyebrow">¡Tenemos ganador!</p>
+      <div class="place-chip hidden" id="placeChip"></div>
+      <h2 class="winner-name" id="winnerName"></h2>
+      <p class="modal-next hidden" id="modalNext"></p>
+      <ol class="podium hidden" id="podium" aria-label="Podio de ganadores"></ol>
+      <div class="modal-actions">
+        <button id="againBtn" class="btn btn-primary" type="button">Girar otra vez</button>
+        <button id="closeModal" class="btn btn-ghost" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
